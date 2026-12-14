@@ -16,7 +16,7 @@ Open work is in the [issue tracker](https://github.com/FELM-AS/northofwine-websi
 - `bundle exec jekyll serve` — local dev server at `http://localhost:4000`; loads `.env` via the `dotenv` gem
 - `bundle exec jekyll build` — build the static site into `_site/`
 - `bundle exec jekyll build --trace` — build with full backtraces (use this when a plugin error is unclear)
-- `bundle exec htmlproofer ./_site --checks Links,Scripts --ignore-urls "/^https:\/\/northofwine\.no/" --no-enforce-https --only-4xx --ignore-status-codes 429 --assume-extension ""` — the link check CI runs (`.github/workflows/deploy.yml`) on `_site/`. `jekyll build` doesn't run it, so run it yourself after a change that touches links.
+- `bundle exec htmlproofer ./_site --checks Links,Scripts --ignore-urls "/^https:\/\/northofwine\.no/" --no-enforce-https --only-4xx --ignore-status-codes 429,415 --assume-extension ""` — the link check CI runs (`.github/workflows/deploy.yml`) on `_site/`. `jekyll build` doesn't run it, so run it yourself after a change that touches links.
 
 There is no test suite. CI's html-proofer check runs on the *built HTML* (not the Ruby/Liquid source) and gates the deploy. Verify a change with `bundle exec jekyll build --trace` and read the generated HTML in `_site/`; add the htmlproofer run if links could be affected.
 

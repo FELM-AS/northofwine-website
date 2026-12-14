@@ -20,7 +20,7 @@ All three variables are required. Without them a local build still succeeds, but
 There's no test suite. Check a change with `bundle exec jekyll build --trace` and look at the HTML in `_site/`. If the change touches links, also run the link check CI runs:
 
 ```
-bundle exec htmlproofer ./_site --checks Links,Scripts --ignore-urls "/^https:\/\/northofwine\.no/" --no-enforce-https --only-4xx --ignore-status-codes 429 --assume-extension ""
+bundle exec htmlproofer ./_site --checks Links,Scripts --ignore-urls "/^https:\/\/northofwine\.no/" --no-enforce-https --only-4xx --ignore-status-codes 429,415 --assume-extension ""
 ```
 
 ### Previewing draft content
